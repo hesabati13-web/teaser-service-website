@@ -90,9 +90,9 @@ nav.m{display:flex;gap:26px;margin-inline-start:auto}nav.m a{color:#dfe5f0;text-
   <a class="btn out" href="#kontakt"><span lang="de">Projekt besprechen</span><span lang="en">Discuss a project</span></a>
  </div>
  <div class="rv"><img src="https://images.pexels.com/photos/18111488/pexels-photo-18111488.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Bauteam auf der Baustelle" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:28px;box-shadow:0 20px 60px -25px rgba(5,13,26,.45)"><ul class="pts">
-  <li><i>—</i><div><b lang="de">Alles aus einer Hand</b><b lang="en">One partner, many trades</b><span lang="de">Bau, Reinigung, Transport und Handel – koordiniert von einem Team statt vieler Subunternehmer.</span><span lang="en">Construction, cleaning, transport and trade – coordinated by one team instead of many subcontractors.</span></div></li>
-  <li><i>—</i><div><b lang="de">Regelkonform</b><b lang="en">Compliant</b><span lang="de">Wir arbeiten im Rahmen der geltenden deutschen und EU-Vorschriften – transparent und nachvollziehbar.</span><span lang="en">We work within applicable German and EU regulations – transparently and traceably.</span></div></li>
-  <li><i>—</i><div><b lang="de">Direkt & persönlich</b><b lang="en">Direct & personal</b><span lang="de">Kurze Kommunikationswege, klare Angebote und feste Termine.</span><span lang="en">Short lines of communication, clear quotes and fixed schedules.</span></div></li>
+  <li><span class="badge" data-i="team"></span><div><b lang="de">Alles aus einer Hand</b><b lang="en">One partner, many trades</b><span lang="de">Bau, Reinigung, Transport und Handel – koordiniert von einem Team statt vieler Subunternehmer.</span><span lang="en">Construction, cleaning, transport and trade – coordinated by one team instead of many subcontractors.</span></div></li>
+  <li><span class="badge" data-i="shield"></span><div><b lang="de">Regelkonform</b><b lang="en">Compliant</b><span lang="de">Wir arbeiten im Rahmen der geltenden deutschen und EU-Vorschriften – transparent und nachvollziehbar.</span><span lang="en">We work within applicable German and EU regulations – transparently and traceably.</span></div></li>
+  <li><span class="badge" data-i="chat"></span><div><b lang="de">Direkt & persönlich</b><b lang="en">Direct & personal</b><span lang="de">Kurze Kommunikationswege, klare Angebote und feste Termine.</span><span lang="en">Short lines of communication, clear quotes and fixed schedules.</span></div></li>
  </ul></div>
 </div></section>
 
@@ -109,6 +109,19 @@ nav.m{display:flex;gap:26px;margin-inline-start:auto}nav.m a{color:#dfe5f0;text-
  <div class="grid" id="cards"></div>
 </div></section>
 
+<style>
+.badge{display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#4f8ff7,#1a4fc4);box-shadow:0 10px 24px -8px rgba(36,99,235,.6),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.badge svg{stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card .ph{overflow:visible}.card .badge{position:absolute;left:24px;bottom:-30px;width:62px;height:62px;z-index:2;border:4px solid var(--paper)}.card .badge svg{width:28px;height:28px}
+.card .bd{padding-top:46px}.card:hover .badge{transform:translateY(-4px) rotate(-4deg);box-shadow:0 16px 30px -8px rgba(36,99,235,.7)}
+.good{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(160deg,rgba(29,64,116,.45),rgba(10,24,48,.6))}.good .badge{width:54px;height:54px;flex:none}.good .badge svg{width:26px;height:26px;margin:0;stroke:#fff}
+.good:hover .badge{transform:scale(1.08) rotate(-4deg)}.good b{margin-top:4px}
+.pts i{display:none}.pts li{grid-template-columns:52px minmax(0,1fr)}.pts .badge{width:40px;height:40px;border-radius:11px}.pts .badge svg{width:20px;height:20px}
+.info li{grid-template-columns:44px 100px minmax(0,1fr);align-items:center}.info .badge{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 14px -6px rgba(36,99,235,.6)}.info .badge svg{width:17px;height:17px}
+@media(max-width:560px){.info li{grid-template-columns:40px minmax(0,1fr)}.info li>small{display:none}}
+.rv.in .badge{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.grid .card:nth-child(2) .badge,.goods .good:nth-child(2) .badge{animation-delay:.08s}.grid .card:nth-child(3) .badge,.goods .good:nth-child(3) .badge{animation-delay:.16s}
+</style>
 <style>
 .trade{background:linear-gradient(rgba(5,13,26,.9),rgba(5,13,26,.94)),url("https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover fixed;color:#fff}@media(max-width:900px){.trade{background-attachment:scroll}}.trade p.sub{color:var(--muteD);max-width:560px}
 .goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1px;background:var(--lineD);border:1px solid var(--lineD);margin-top:44px}
@@ -159,10 +172,10 @@ label{display:grid;gap:7px;font-size:13.5px;font-weight:600}input,select,textare
  <div class="rv"><div class="eye"><span lang="de">Kontakt</span><span lang="en">Contact</span></div><h2><span lang="de">Lassen Sie uns sprechen</span><span lang="en">Let's start the conversation</span></h2>
  <p style="color:var(--mute)" lang="de">Beschreiben Sie kurz Ihr Vorhaben – wir melden uns schnellstmöglich mit einem Angebot.</p><p style="color:var(--mute)" lang="en">Briefly describe your project – we will get back to you with a quote as soon as possible.</p>
  <ul class="info">
-  <li><small>E-Mail</small><a href="mailto:info@teaser-service.de">info@teaser-service.de</a></li>
-  <li><small lang="de">Telefon</small><small lang="en">Phone</small><span><a href="tel:+4917614439041">+49 176 14439041</a></span></li><li><small>WhatsApp</small><span><a href="https://wa.me/message/SBCXLAAGDT4LN1" target="_blank" rel="noopener"><span lang="de">Nachricht per WhatsApp senden</span><span lang="en">Message us on WhatsApp</span></a></span></li>
-  <li><small lang="de">Adresse</small><small lang="en">Address</small><span>Mittelstraße 7<br>56564 Neuwied</span></li>
-  <li><small lang="de">Zeiten</small><small lang="en">Hours</small><span lang="de">Mo–Fr, nach Vereinbarung</span><span lang="en">Mon–Fri, by appointment</span></li>
+  <li><span class="badge" data-i="mail"></span><small>E-Mail</small><a href="mailto:info@teaser-service.de">info@teaser-service.de</a></li>
+  <li><span class="badge" data-i="phone2"></span><small lang="de">Telefon</small><small lang="en">Phone</small><span><a href="tel:+4917614439041">+49 176 14439041</a></span></li><li><span class="badge" data-i="wa"></span><small>WhatsApp</small><span><a href="https://wa.me/4917614439041" target="_blank" rel="noopener"><span lang="de">Nachricht per WhatsApp senden</span><span lang="en">Message us on WhatsApp</span></a></span></li>
+  <li><span class="badge" data-i="pin"></span><small lang="de">Adresse</small><small lang="en">Address</small><span>Mittelstraße 7<br>56564 Neuwied</span></li>
+  <li><span class="badge" data-i="clock"></span><small lang="de">Zeiten</small><small lang="en">Hours</small><span lang="de">Mo–Fr, nach Vereinbarung</span><span lang="en">Mon–Fri, by appointment</span></li>
  </ul></div>
  <form id="form" class="rv" novalidate>
   <label><span lang="de">Name *</span><span lang="en">Full name *</span><input id="fname" name="name" required autocomplete="name"></label>
@@ -210,16 +223,46 @@ footer{background:var(--n950);color:var(--muteD);padding:56px 0 28px;font-size:1
   <p lang="de">Bau, Montage, Reinigung, Logistik und Handel – aus einer Hand.</p><p lang="en">Construction, assembly, cleaning, logistics and trade – from one partner.</p></div>
   <div><h4 lang="de">Unternehmen</h4><h4 lang="en">Company</h4><ul><li><a href="#ueber"><span lang="de">Über uns</span><span lang="en">About us</span></a></li><li><a href="#leistungen"><span lang="de">Leistungen</span><span lang="en">Services</span></a></li><li><a href="#handel"><span lang="de">Handel</span><span lang="en">Trade</span></a></li><li><a href="#kontakt"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></li></ul></div>
   <div><h4 lang="de">Leistungen</h4><h4 lang="en">Services</h4><ul id="flist"></ul></div>
-  <div><h4 lang="de">Kontakt</h4><h4 lang="en">Contact</h4><ul><li>info@teaser-service.de</li><li>+49 176 14439041</li><li><a href="https://wa.me/message/SBCXLAAGDT4LN1" target="_blank" rel="noopener">WhatsApp</a></li><li>Mittelstraße 7</li><li>56564 Neuwied</li></ul></div>
+  <div><h4 lang="de">Kontakt</h4><h4 lang="en">Contact</h4><ul><li>info@teaser-service.de</li><li>+49 176 14439041</li><li><a href="https://wa.me/4917614439041" target="_blank" rel="noopener">WhatsApp</a></li><li>Mittelstraße 7</li><li>56564 Neuwied</li></ul></div>
  </div>
  <div class="cp"><span>© <span id="yr">2026</span> Teaser-Service UG (haftungsbeschränkt)</span><span><a href="#impressum">Impressum</a> · <a href="#impressum"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a></span></div>
 </div></footer>
 
-<style>.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s}.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px;fill:#fff}</style>
-<a class="wa" href="https://wa.me/message/SBCXLAAGDT4LN1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+<style>
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);border:0;cursor:pointer;transition:.25s}.wa:hover{transform:scale(1.07)}.wa svg{width:32px;height:32px;fill:#fff}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;opacity:.5;animation:ring 2.4s infinite;z-index:-1}@keyframes ring{70%{transform:scale(1.5);opacity:0}to{opacity:0}}
+.wa .dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid #fff}
+.wbox{position:fixed;right:20px;bottom:92px;z-index:61;width:min(370px,calc(100vw - 32px));max-height:calc(100svh - 120px);display:flex;flex-direction:column;background:#efeae2;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(5,13,26,.55);transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1);transform-origin:bottom right}
+.wbox.o{transform:none;opacity:1;pointer-events:auto}
+.wh{background:#075e54;color:#fff;display:flex;align-items:center;gap:12px;padding:14px 16px}.wh img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}.wh b{display:block;font-size:15px}.wh small{font-size:12px;opacity:.85}.wh button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px;cursor:pointer;border-radius:50%}.wh button:hover{background:rgba(255,255,255,.12)}
+.wb{padding:16px 14px;overflow-y:auto;display:grid;gap:8px}
+.bub{background:#fff;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:14.5px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.08);color:#111}.bub small{display:block;color:#667;font-size:11px;text-align:end;margin-top:4px}
+.qtitle{font-size:12.5px;color:#556;margin:6px 2px 0;font-weight:600}
+.qr{display:flex;align-items:center;gap:10px;text-align:start;width:100%;border:1px solid #d6e2f5;background:#fff;border-radius:12px;padding:11px 12px;font:500 14.5px var(--body);color:#0a1830;cursor:pointer;min-height:48px;transition:.2s}.qr:hover,.qr:focus-visible{border-color:#25d366;background:#f3fff7;transform:translateX(-2px)}
+.qr .badge{width:32px;height:32px;border-radius:9px;flex:none;box-shadow:none}.qr .badge svg{width:17px;height:17px}.qr:after{content:"›";margin-inline-start:auto;color:#25d366;font-size:22px;line-height:1}
+.wf{display:flex;gap:8px;padding:10px;background:#f0f0f0}.wf input{flex:1;border-radius:22px;border:0;padding:0 16px;min-height:44px;font:16px var(--body);background:#fff}.wf button{width:44px;height:44px;border-radius:50%;border:0;background:#25d366;color:#fff;cursor:pointer;font-size:18px}
+</style>
+<button class="wa" id="waBtn" aria-label="WhatsApp" aria-expanded="false" aria-controls="wbox"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span class="dot"></span></button>
+<div class="wbox" id="wbox" role="dialog" aria-label="WhatsApp">
+ <div class="wh"><img src="" id="waLogo" alt=""><div><b>Teaser-Service UG</b><small lang="de">Wir antworten schnellstmöglich</small><small lang="en">We reply as soon as possible</small></div><button id="waX" aria-label="Schließen">×</button></div>
+ <div class="wb">
+  <div class="bub"><span lang="de">Hallo! 👋 Wobei dürfen wir Ihnen helfen? Wählen Sie einfach ein Thema – die Nachricht ist schon vorbereitet.</span><span lang="en">Hello! 👋 How can we help? Just pick a topic – the message is already written for you.</span><small>Teaser-Service</small></div>
+  <div class="qtitle" lang="de">Schnellauswahl</div><div class="qtitle" lang="en">Quick choices</div>
+  <div id="qrs" style="display:grid;gap:8px"></div>
+ </div>
+ <form class="wf" id="wf"><input id="wtext" placeholder="Eigene Nachricht …" aria-label="Nachricht"><button aria-label="Senden">➤</button></form>
+</div>
 <script>
 {
 const I={
+ team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ phone2:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+ wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2 3.8 4 4.4l1.2-1.1 1.8.8"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  build:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
  rail:'<path d="M7 3l-3 18M17 3l3 18M5 7h14M5 12h14M4 17h16"/>',
  clean:'<path d="M14 3l-4 8M6 11h10l2 10H4z M9 15v3M13 15v3"/>',
@@ -259,8 +302,9 @@ const G=[
 ];
 const ic=k=>`<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const both=(o,f)=>`<span lang="de">${f(o.de)}</span><span lang="en">${f(o.en)}</span>`;
-document.getElementById('cards').innerHTML=S.map(s=>`<article class="card rv"><div class="ph" role="img" aria-label="${s.de[0]}" style="background-image:url('${IMG[s.i]}')"></div><div class="bd">${['de','en'].map(l=>`<div lang="${l}" style="display:contents"><h3>${s[l][0]}</h3><p>${s[l][1]}</p><ul>${s[l][2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></article>`).join('');
-document.getElementById('goods').innerHTML=G.map(g=>`<div class="good">${ic(g.i)}${both(g,a=>`<b>${a[0]}</b><span>${a[1]}</span>`)}</div>`).join('');
+document.getElementById('cards').innerHTML=S.map(s=>`<article class="card rv"><div class="ph" role="img" aria-label="${s.de[0]}" style="background-image:url('${IMG[s.i]}')"><span class="badge">${ic(s.i)}</span></div><div class="bd">${['de','en'].map(l=>`<div lang="${l}" style="display:contents"><h3>${s[l][0]}</h3><p>${s[l][1]}</p><ul>${s[l][2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></article>`).join('');
+document.getElementById('goods').innerHTML=G.map(g=>`<div class="good"><span class="badge">${ic(g.i)}</span><div>${both(g,a=>`<b>${a[0]}</b><span>${a[1]}</span>`)}</div></div>`).join('');
+document.querySelectorAll('.badge[data-i]').forEach(b=>b.innerHTML=ic(b.dataset.i));
 document.getElementById('flist').innerHTML=S.map(s=>`<li><a href="#leistungen">${both(s,a=>a[0])}</a></li>`).join('');
 const sel=document.getElementById('ftopic');
 const opts=()=>{const l=document.documentElement.lang,v=sel.value;sel.innerHTML=[l=='de'?'Allgemeine Anfrage':'General inquiry',...S.map(s=>s[l][0])].map((t,n)=>`<option value="${n}">${t}</option>`).join('');sel.value=v||'0'};
@@ -279,6 +323,26 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
 const HV=[["https://videos.pexels.com/video-files/19832500/19832500-sd_960_540_25fps.mp4", "https://videos.pexels.com/video-files/19832500/19832500-hd_1280_720_25fps.mp4", "Bau & Montage", "Construction"], ["https://videos.pexels.com/video-files/16222742/16222742-sd_960_540_24fps.mp4", "https://videos.pexels.com/video-files/16222742/16222742-hd_1280_720_24fps.mp4", "Gleisbau", "Track works"], ["https://videos.pexels.com/video-files/9182382/9182382-sd_960_540_30fps.mp4", "https://videos.pexels.com/video-files/9182382/9182382-hd_1280_720_30fps.mp4", "Gebäudereinigung", "Building cleaning"], ["https://videos.pexels.com/video-files/9507657/9507657-sd_960_540_25fps.mp4", "https://videos.pexels.com/video-files/9507657/9507657-hd_1280_720_25fps.mp4", "Transport & Logistik", "Transport & logistics"]];
 {const v=document.getElementById('hv'),lb=document.getElementById('vl'),big=innerWidth>1000;let k=0;const play=()=>{const c=HV[k];v.src=big?c[1]:c[0];lb.textContent=document.documentElement.lang=='de'?c[2]:c[3];const p=v.play();p&&p.catch(()=>{})};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.addEventListener('ended',()=>{k=(k+1)%HV.length;play()});v.addEventListener('timeupdate',()=>{if(v.currentTime>9){k=(k+1)%HV.length;play()}});play()}}
+
+{const N="4917614439041",box=document.getElementById('wbox'),btn=document.getElementById('waBtn');
+document.getElementById('waLogo').src=document.querySelector('.logo .em').src;
+const Q=[
+ ['build','Angebot für Bau- & Montagearbeiten','Quote for construction work','Hallo Teaser-Service, ich interessiere mich für Bau- bzw. Montagearbeiten (z. B. Fliesen, Boden, Trockenbau). Bitte kontaktieren Sie mich für ein Angebot.','Hello Teaser-Service, I am interested in construction / assembly work. Please contact me with a quote.'],
+ ['clean','Gebäudereinigung anfragen','Request building cleaning','Hallo Teaser-Service, ich benötige eine Gebäudereinigung. Bitte senden Sie mir ein Angebot.','Hello Teaser-Service, I need building cleaning. Please send me a quote.'],
+ ['truck','Transport oder Umzug','Transport or removal','Hallo Teaser-Service, ich benötige einen Transport bzw. Umzug. Wann hätten Sie Zeit und was würde es kosten?','Hello Teaser-Service, I need a transport / removal. When are you available and what would it cost?'],
+ ['home','Entrümpelung / Haushaltsauflösung','House clearance','Hallo Teaser-Service, ich benötige eine Entrümpelung bzw. Haushaltsauflösung. Bitte melden Sie sich bei mir.','Hello Teaser-Service, I need a house clearance. Please get in touch.'],
+ ['rail','Gleisbau & Tiefbau','Track & civil works','Hallo Teaser-Service, wir suchen Unterstützung im Gleisbau / Tiefbau. Bitte kontaktieren Sie uns.','Hello Teaser-Service, we are looking for support with track / civil works. Please contact us.'],
+ ['globe','Handel, Import & Export','Trade, import & export','Hallo Teaser-Service, ich habe eine Anfrage zu Handel bzw. Import/Export. Bitte melden Sie sich.','Hello Teaser-Service, I have an enquiry about trade / import & export. Please get back to me.'],
+ ['phone2','Bitte um Rückruf','Please call me back','Hallo Teaser-Service, bitte rufen Sie mich zurück. Mein Anliegen:','Hello Teaser-Service, please call me back. My request:']];
+const draw=()=>{const de=document.documentElement.lang=='de';document.getElementById('qrs').innerHTML=Q.map((q,n)=>`<button class="qr" data-n="${n}"><span class="badge">${ic(q[0])}</span>${de?q[1]:q[2]}</button>`).join('');document.getElementById('wtext').placeholder=de?'Eigene Nachricht …':'Your own message …'};
+const go=t=>{const a=document.createElement('a');a.href='https://wa.me/'+N+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';a.click()};
+const tog=o=>{box.classList.toggle('o',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.dot')?.remove()};
+btn.onclick=()=>tog(!box.classList.contains('o'));document.getElementById('waX').onclick=()=>tog(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')tog(false)});
+document.getElementById('qrs').onclick=e=>{const b=e.target.closest('.qr');if(b){const q=Q[b.dataset.n];go(document.documentElement.lang=='de'?q[3]:q[4])}};
+document.getElementById('wf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('wtext').value.trim();go(v||'Hallo Teaser-Service,')};
+draw();document.getElementById('bde').addEventListener('click',draw);document.getElementById('ben').addEventListener('click',draw);
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(!a.classList.contains('wa'))a.addEventListener('click',e=>{e.preventDefault();tog(true)})});}
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
