@@ -80,7 +80,7 @@ details>.acc-body{overflow:hidden}
 <style>
 header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}header.s{background:rgba(5,13,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--lineD)}
 .hd{display:flex;align-items:center;gap:28px;height:78px}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
-.logo .em{height:50px;width:auto;display:block}.logo .hl{height:62px}.logo b{font:600 19px/1 var(--disp);letter-spacing:.02em}.logo small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.25em;color:var(--g400);margin-top:5px}
+.logo .em{height:50px;width:auto;display:block}.logo .hl{height:62px;opacity:0;transform:scale(.8);transition:opacity .8s,transform .8s cubic-bezier(.22,1,.36,1)}header.s .logo .hl{opacity:1;transform:none}.logo b{font:600 19px/1 var(--disp);letter-spacing:.02em}.logo small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.25em;color:var(--g400);margin-top:5px}
 nav.m{display:flex;gap:26px;margin-inline-start:auto}nav.m a{color:#dfe5f0;text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;border-bottom:1px solid transparent}nav.m a:hover{color:#fff;border-color:var(--g500)}
 .lang{display:flex;background:rgba(255,255,255,.08);border-radius:20px;padding:3px}.lang button{border:0;background:none;color:#cfd6e4;font:600 11px var(--mono);padding:7px 11px;border-radius:16px;cursor:pointer;min-height:30px}.lang button[aria-pressed=true]{background:var(--g500);color:#fff}
 .hd .btn{min-height:42px;padding:0 20px}.burger{display:none;background:none;border:1px solid var(--lineD);color:#fff;width:44px;height:44px;border-radius:2px;font-size:20px;cursor:pointer}
