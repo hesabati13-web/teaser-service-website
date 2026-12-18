@@ -32,6 +32,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preload" as="image" href="img/logo-full-t.webp">
 <link rel="preload" as="image" href="https://images.pexels.com/videos/19832500/pexels-photo-19832500.jpeg?auto=compress&cs=tinysrgb&w=960" fetchpriority="high">
 <style>
 @font-face{font-family:Fraunces;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
@@ -79,15 +80,15 @@ details>.acc-body{overflow:hidden}
 <style>
 header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}header.s{background:rgba(5,13,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--lineD)}
 .hd{display:flex;align-items:center;gap:28px;height:78px}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
-.logo .em{height:50px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(36,99,235,.35))}.logo b{font:600 19px/1 var(--disp);letter-spacing:.02em}.logo small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.25em;color:var(--g400);margin-top:5px}
+.logo .em{height:50px;width:auto;display:block}.logo .hl{height:62px}.logo b{font:600 19px/1 var(--disp);letter-spacing:.02em}.logo small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.25em;color:var(--g400);margin-top:5px}
 nav.m{display:flex;gap:26px;margin-inline-start:auto}nav.m a{color:#dfe5f0;text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;border-bottom:1px solid transparent}nav.m a:hover{color:#fff;border-color:var(--g500)}
 .lang{display:flex;background:rgba(255,255,255,.08);border-radius:20px;padding:3px}.lang button{border:0;background:none;color:#cfd6e4;font:600 11px var(--mono);padding:7px 11px;border-radius:16px;cursor:pointer;min-height:30px}.lang button[aria-pressed=true]{background:var(--g500);color:#fff}
 .hd .btn{min-height:42px;padding:0 20px}.burger{display:none;background:none;border:1px solid var(--lineD);color:#fff;width:44px;height:44px;border-radius:2px;font-size:20px;cursor:pointer}
 @media(max-width:920px){nav.m{display:none;position:absolute;top:78px;inset-inline:0;flex-direction:column;gap:0;background:var(--n950);padding:10px 24px 20px;border-bottom:1px solid var(--lineD)}nav.m.o{display:flex}.hd{gap:12px}nav.m a{padding:14px 0;border-bottom:1px solid var(--lineD)}.burger{display:block}.hd .btn{display:none}.lang{margin-inline-start:auto}}
-@media(max-width:560px){.logo b{font-size:15px}.logo small{display:none}.logo .em{height:42px}.lang button{padding:7px 9px}}
+@media(max-width:560px){.logo b{font-size:15px}.logo small{display:none}.logo .hl{height:54px}.lang button{padding:7px 9px}}
 </style>
 <header id="top"><div class="wrap hd">
- <a class="logo" href="#start" aria-label="Teaser-Service UG"><img class="em" src="img/emblem-t.webp" alt="Teaser-Service Logo" width="92" height="50"><span><b>TEASER-SERVICE</b><small>UG · NEUWIED</small></span></a>
+ <a class="logo" href="#start" aria-label="Teaser-Service UG"><img class="em hl" src="img/logo-full-sm.webp" alt="Teaser-Service UG (haftungsbeschränkt) – Bau, Logistik, Gebäudeservice" width="84" height="64"></a>
  <nav class="m" id="nav">
   <a href="#start"><span lang="de">Startseite</span><span lang="en">Home</span></a>
   <a href="#ueber"><span lang="de">Über uns</span><span lang="en">About us</span></a>
@@ -108,10 +109,16 @@ nav.m{display:flex;gap:26px;margin-inline-start:auto}nav.m a{color:#dfe5f0;text-
 .hero h1{font-size:clamp(40px,6vw,72px);line-height:1.04;text-shadow:0 2px 24px rgba(0,0,0,.4)}.hero h1 em{font-style:normal;color:var(--g400);display:block}
 .hero p{color:#dfe5f0;font-size:18px;max-width:560px;margin:24px 0 34px;text-shadow:0 1px 12px rgba(0,0,0,.5)}.cta{display:flex;flex-wrap:wrap;gap:14px}
 .strip{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:44px;padding-top:24px;border-top:1px solid var(--lineD);font-size:14px;color:#e6ebf3}.strip span:before{content:"◆";color:var(--g400);font-size:9px;margin-inline-end:8px;vertical-align:2px}
+.hgrid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:40px;align-items:center}.hgrid>div{grid-column:1;grid-row:1}
+.hlogo{grid-column:2;grid-row:1;width:100%;max-width:480px;justify-self:center;height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55));animation:hfl 7s ease-in-out infinite,hin 1.6s cubic-bezier(.22,1,.36,1) both}
+@keyframes hfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes hin{from{opacity:0;transform:scale(.9) translateY(20px)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;gap:18px}.hlogo{grid-row:1;grid-column:1;max-width:250px;justify-self:start}.hgrid>div{grid-row:2}.hero{padding-top:100px}}
+@media (prefers-reduced-motion:reduce){.hlogo{animation:none}}
 .vlabel{position:absolute;right:100px;bottom:30px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#cfd6e4;background:rgba(5,13,26,.55);padding:8px 12px;border-radius:2px}
 @media(max-width:700px){.hero:after{background:linear-gradient(0deg,rgba(5,13,26,.92) 10%,rgba(5,13,26,.6) 100%)}.vlabel{display:none}}
 </style>
-<section class="hero" id="start"><video id="hv" muted playsinline preload="none" poster="https://images.pexels.com/videos/19832500/pexels-photo-19832500.jpeg?auto=compress&cs=tinysrgb&w=960"></video><div class="vlabel" id="vl"></div><div class="wrap">
+<section class="hero" id="start"><video id="hv" muted playsinline preload="none" poster="https://images.pexels.com/videos/19832500/pexels-photo-19832500.jpeg?auto=compress&cs=tinysrgb&w=960"></video><div class="vlabel" id="vl"></div><div class="wrap hgrid">
+ <img class="hlogo" src="img/logo-full-t.webp" alt="Teaser-Service UG – Bau, Logistik, Gebäudeservice" width="760" height="577" fetchpriority="high">
  <div>
   <div class="eye">Teaser-Service UG · Neuwied</div>
   <h1><span lang="de">Bauen. Reinigen. Bewegen.<em>Alles aus einer Hand.</em></span><span lang="en">Build. Clean. Move.<em>All from one partner.</em></span></h1>
@@ -291,7 +298,7 @@ footer{background:var(--n950);color:var(--muteD);padding:56px 0 28px;font-size:1
 </style>
 <footer><div class="wrap">
  <div class="fg">
-  <div><a class="logo" href="#start"><img class="em" src="img/emblem-t.webp" alt="Teaser-Service Logo" loading="lazy" width="110" height="60" style="height:60px"><span><b>TEASER-SERVICE</b><small>UG (HAFTUNGSBESCHRÄNKT)</small></span></a>
+  <div><a href="#start"><img src="img/logo-full-t.webp" alt="Teaser-Service UG (haftungsbeschränkt)" loading="lazy" style="width:200px;height:auto;display:block"></a>
   <p lang="de">Bau, Montage, Reinigung, Logistik und Handel – aus einer Hand.</p><p lang="en">Construction, assembly, cleaning, logistics and trade – from one partner.</p></div>
   <div><h4 lang="de">Unternehmen</h4><h4 lang="en">Company</h4><ul><li><a href="#ueber"><span lang="de">Über uns</span><span lang="en">About us</span></a></li><li><a href="#leistungen"><span lang="de">Leistungen</span><span lang="en">Services</span></a></li><li><a href="#handel"><span lang="de">Handel</span><span lang="en">Trade</span></a></li><li><a href="#kontakt"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></li></ul></div>
   <div><h4 lang="de">Leistungen</h4><h4 lang="en">Services</h4><ul id="flist"></ul></div>
