@@ -411,20 +411,20 @@ const sd=c=>c.replace('sd_960_540','sd_640_360');if(!matchMedia('(prefers-reduce
 {const N="491638374405",box=document.getElementById('wbox'),btn=document.getElementById('waBtn');
 document.getElementById('waLogo').src=document.querySelector('.logo .em').src;
 const Q=[
- ['build','Angebot für Bau- & Montagearbeiten','Quote for construction work','Hallo Teaser-Service, ich interessiere mich für Bau- bzw. Montagearbeiten (z. B. Fliesen, Boden, Trockenbau). Bitte kontaktieren Sie mich für ein Angebot.','Hello Teaser-Service, I am interested in construction / assembly work. Please contact me with a quote.'],
- ['clean','Gebäudereinigung anfragen','Request building cleaning','Hallo Teaser-Service, ich benötige eine Gebäudereinigung. Bitte senden Sie mir ein Angebot.','Hello Teaser-Service, I need building cleaning. Please send me a quote.'],
- ['truck','Transport oder Umzug','Transport or removal','Hallo Teaser-Service, ich benötige einen Transport bzw. Umzug. Wann hätten Sie Zeit und was würde es kosten?','Hello Teaser-Service, I need a transport / removal. When are you available and what would it cost?'],
- ['home','Entrümpelung / Haushaltsauflösung','House clearance','Hallo Teaser-Service, ich benötige eine Entrümpelung bzw. Haushaltsauflösung. Bitte melden Sie sich bei mir.','Hello Teaser-Service, I need a house clearance. Please get in touch.'],
- ['rail','Gleisbau & Tiefbau','Track & civil works','Hallo Teaser-Service, wir suchen Unterstützung im Gleisbau / Tiefbau. Bitte kontaktieren Sie uns.','Hello Teaser-Service, we are looking for support with track / civil works. Please contact us.'],
- ['globe','Handel, Import & Export','Trade, import & export','Hallo Teaser-Service, ich habe eine Anfrage zu Handel bzw. Import/Export. Bitte melden Sie sich.','Hello Teaser-Service, I have an enquiry about trade / import & export. Please get back to me.'],
- ['phone2','Bitte um Rückruf','Please call me back','Hallo Teaser-Service, bitte rufen Sie mich zurück. Mein Anliegen:','Hello Teaser-Service, please call me back. My request:']];
+ ['build','Angebot für Bau- & Montagearbeiten','Quote for construction work','Hallo Teaser-Service UG, ich interessiere mich für Bau- bzw. Montagearbeiten (z. B. Fliesen, Boden, Trockenbau). Bitte kontaktieren Sie mich für ein Angebot.','Hello Teaser-Service UG, I am interested in construction / assembly work. Please contact me with a quote.'],
+ ['clean','Gebäudereinigung anfragen','Request building cleaning','Hallo Teaser-Service UG, ich benötige eine Gebäudereinigung. Bitte senden Sie mir ein Angebot.','Hello Teaser-Service UG, I need building cleaning. Please send me a quote.'],
+ ['truck','Transport oder Umzug','Transport or removal','Hallo Teaser-Service UG, ich benötige einen Transport bzw. Umzug. Wann hätten Sie Zeit und was würde es kosten?','Hello Teaser-Service UG, I need a transport / removal. When are you available and what would it cost?'],
+ ['home','Entrümpelung / Haushaltsauflösung','House clearance','Hallo Teaser-Service UG, ich benötige eine Entrümpelung bzw. Haushaltsauflösung. Bitte melden Sie sich bei mir.','Hello Teaser-Service UG, I need a house clearance. Please get in touch.'],
+ ['rail','Gleisbau & Tiefbau','Track & civil works','Hallo Teaser-Service UG, wir suchen Unterstützung im Gleisbau / Tiefbau. Bitte kontaktieren Sie uns.','Hello Teaser-Service UG, we are looking for support with track / civil works. Please contact us.'],
+ ['globe','Handel, Import & Export','Trade, import & export','Hallo Teaser-Service UG, ich habe eine Anfrage zu Handel bzw. Import/Export. Bitte melden Sie sich.','Hello Teaser-Service UG, I have an enquiry about trade / import & export. Please get back to me.'],
+ ['phone2','Bitte um Rückruf','Please call me back','Hallo Teaser-Service UG, bitte rufen Sie mich zurück. Mein Anliegen:','Hello Teaser-Service UG, please call me back. My request:']];
 const draw=()=>{const de=document.documentElement.lang=='de';document.getElementById('qrs').innerHTML=Q.map((q,n)=>`<button class="qr" data-n="${n}"><span class="badge">${ic(q[0])}</span>${de?q[1]:q[2]}</button>`).join('');document.getElementById('wtext').placeholder=de?'Eigene Nachricht …':'Your own message …'};
 const go=t=>{const a=document.createElement('a');a.href='https://wa.me/'+N+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';a.click()};
 const tog=o=>{box.classList.toggle('o',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.dot')?.remove()};
 btn.onclick=()=>tog(!box.classList.contains('o'));document.getElementById('waX').onclick=()=>tog(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')tog(false)});
 document.getElementById('qrs').onclick=e=>{const b=e.target.closest('.qr');if(b){const q=Q[b.dataset.n];go(document.documentElement.lang=='de'?q[3]:q[4])}};
-document.getElementById('wf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('wtext').value.trim();go(v||'Hallo Teaser-Service,')};
+document.getElementById('wf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('wtext').value.trim();go(v||'Hallo Teaser-Service UG,')};
 draw();document.getElementById('bde').addEventListener('click',draw);document.getElementById('ben').addEventListener('click',draw);
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(!a.classList.contains('wa'))a.addEventListener('click',e=>{e.preventDefault();tog(true)})});}
 
